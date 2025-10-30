@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Cinta Untuk Nona 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔹 Halaman Login -->
+  <div id="loginPage" class="page">
+    <h2>🥰Masukkan Tnggl & Password Jadian🥰</h2>
+    <input type="date" id="dateInput"><br>
+    <input type="password" id="passwordInput" placeholder="Masukkan Password"><br>
+    <button class="btn" onclick="checkLogin()">Masuk</button>
+
+    <!-- 🔹 Video tampil di bawah menu masuk -->
+    <div class="video-container">
+      <video id="introVideo" autoplay muted loop width="320">
+        <source src="video.mp4.mp4" type="video/mp4">
+    
+      </video>
+    </div>
+  </div>
+
+  <!-- 🔹 Halaman Foto -->
+  <div id="photoPage" class="page hidden">
+    <h2>📸 Foto Terbaik Nona & NO 📸</h2>
+    <div class="photo-container">
+      <img src="gambar1.jpg.jpg" alt="Foto 1">
+      <img src="gambar2.jpg.jpg" alt="Foto 2">
+      <img src="gambar3.jpg.jpg" alt="Foto 3">
+      <img src="gambar4.jpg.jpg" alt="Foto 4">
+      <img src="gambar5.jpg.jpg" alt="Foto 5">
+    </div>
+    <button class="btn" onclick="showPage('emojiPage')">Lanjut 💕</button>
+  </div>
+
+  <!-- 🔹 Halaman Emoji -->
+  <div id="emojiPage" class="page hidden">
+    <h2>💞 Kis Buat Nona 💞</h2>
+    <div class="emoji-container">
+      <span>😘</span><span>😘</span><span>😘</span><span>😘</span><span>😘</span>
+      <span>😘</span><span>😘</span><span>😘</span><span>😘</span>
+    </div>
+    <button class="btn" onclick="showPage('lovePage')">Lanjut ke Pesan 💌</button>
+  </div>
+
+  <!-- 🔹 Halaman Pesan Cinta -->
+  <div id="lovePage" class="page hidden">
+    <h2>💌 Pesan Spesial 💌</h2>
+    <p>
+      “Untuk nona tersayang,pasti ini kecapeaan ya sayang ,semangat ya tayang buat kuliahnya no disini
+      selalu ada buat dukung nona kalau ada sesuatu cerita no ya sayang ju jangan brani dekat laki laki lain ya sayang
+      no disini apa apa sendiri sayang no harap nona bia ingat no
+    </p>
+  </div>
+
+  <!-- 🔹 JavaScript -->
+  <script>
+    // Fungsi login
+    function checkLogin() {
+      const password = document.getElementById("passwordInput").value;
+      if (password === "090223") {
+        showPage('photoPage');
+      } else {
+        alert("Password salah 💔");
+      }
+    }
+
+    // Fungsi ganti halaman
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
